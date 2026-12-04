@@ -193,6 +193,7 @@ scene.add(new THREE.HemisphereLight(0xffffff,0xb8b2a7,0.78));
 const amb=new THREE.AmbientLight(0xffffff,0.12); scene.add(amb);
 const sun=new THREE.DirectionalLight(0xffffff,0.62); sun.position.set(CX-15,40,-CY+15); sun.target.position.set(CX,0,-CY); scene.add(sun.target); sun.castShadow=true;
 {const sm=(window.matchMedia('(max-width:820px)').matches||window.matchMedia('(pointer:coarse)').matches)?2048:4096; sun.shadow.mapSize.set(sm,sm);} sun.shadow.bias=-0.0004; sun.shadow.normalBias=0.02; Object.assign(sun.shadow.camera,{left:-22,right:22,top:22,bottom:-22,near:1,far:120}); scene.add(sun);
+const DRW=[], DRM=new THREE.MeshBasicMaterial({visible:false}); // cajones con enlace directo (#B1-CJ2-C3)
 let EQ=0; const X=x=>x/1000, Z=y=>-y/1000; const CUTW=[], LABELS=[]; let ZI=0;
 const MATS={}; function mat(col,o){const k=col+'|'+(o.op||1)+'|'+(o.metal||0)+'|'+(o.rough||0.75); if(!MATS[k]) MATS[k]=new THREE.MeshStandardMaterial({color:col,roughness:o.rough??0.75,metalness:o.metal??0.05,transparent:!!o.op,opacity:o.op??1}); return MATS[k];}
 const EM=new THREE.LineBasicMaterial({color:0x2b2b2b,transparent:true,opacity:0.4});
@@ -272,12 +273,15 @@ function islandB1(G,L,D){ // B-1 soldadura · simétrico por ambos lados largos 
   P(0,A,0,B,0.86,0.04,'#e9e3d3',{rough:0.6});                                   // cubierta clara con vuelo
   for(const [t0,t1] of [[0.03,0.05],[B-0.05,B-0.03]]) P(0.03,A-0.03,t0,t1,0.72,0.14,FR); // faldones
   P(0.05,A-0.05,0.05,B-0.05,0.84,0.02,FR,{edge:false});
+  const PK=(s0,s1,t0,t1,y,h,dir,info)=>{const [u0,u1,w0,w1]=lv?[t0,t1,s0,s1]:[s0,s1,t0,t1]; const m=new THREE.Mesh(new THREE.BoxGeometry(u1-u0,h,w1-w0),DRM);
+    m.position.set((u0+u1)/2,y+h/2,-(w0+w1)/2); m.userData.info=info; m.userData.nl=lv?new THREE.Vector3(dir,0,0):new THREE.Vector3(0,0,-dir); G.add(m); DRW.push(m);};
   for(const [t,dir] of [[0.03,-1],[B-0.03,1]]){                                   // por cada lado largo
     for(const s of [0.30,0.68]){ const c=A*s; P(c-0.07,c+0.07,dir<0?t-0.006:t,dir<0?t:t+0.006,0.76,0.06,'#1d1f23',{edge:false}); } // enchufes triples
     for(const s of [0.43,0.56]){ const c=A*s; P(c-0.05,c+0.05,dir<0?t-0.006:t,dir<0?t:t+0.006,0.765,0.05,'#111',{edge:false}); }  // módulos negros
     const tf=dir<0?0.03:B-0.63, tb=dir<0?0.63:B-0.03;                               // cajoneras suspendidas en los extremos
-    for(const [s0,s1] of [[0.04,0.64],[A-0.64,A-0.04]]){ P(s0,s1,tf,tb,0.13,0.59,FR);
-      for(const [y,h] of [[0.13,0.25],[0.385,0.16],[0.55,0.17]]){ const f=dir<0?[t-0.012,t-0.002]:[t+0.002,t+0.012]; P(s0+0.01,s1-0.01,f[0],f[1],y+0.005,h-0.01,DR,{edge:true}); }}
+    for(const [k,[s0,s1]] of [[0.04,0.64],[A-0.64,A-0.04]].entries()){ P(s0,s1,tf,tb,0.13,0.59,FR); const cj='CJ'+((dir<0?0:2)+k+1); // CJ1–CJ2 lado t=0, CJ3–CJ4 lado t=B (supuesto)
+      for(const [r,[y,h]] of [[0.13,0.25],[0.385,0.16],[0.55,0.17]].entries()){ const f=dir<0?[t-0.012,t-0.002]:[t+0.002,t+0.012]; P(s0+0.01,s1-0.01,f[0],f[1],y+0.005,h-0.01,DR,{edge:true});
+        const d=cj+'-C'+(3-r); PK(s0+0.01,s1-0.01,dir<0?t:t-0.05,dir<0?t+0.05:t,y+0.005,h-0.01,dir,{n:'Cajón '+d+' · isla B-1',c:'ELE.04',key:'B1-'+d,named:true,drawer:d,dims:'58 × 59 × '+Math.round((h-0.01)*100)}); }}
   }
   P(0.64,A-0.64,B/2-0.01,B/2+0.01,0.12,0.6,'#3f4955');                           // panel central perforado
   for(let s=0.7;s<A-0.7;s+=0.06) for(const y of [0.2,0.26,0.32]) for(const side of [-1,1]) P(s,s+0.02,B/2+side*0.012-0.002,B/2+side*0.012+0.002,y,0.02,'#1d1f23',{edge:false});
@@ -746,8 +750,10 @@ r.domElement.addEventListener('pointerup',e=>{ if(!down) return; const moved=Mat
   if(ph.length&&ph[0].distance<=hd+0.05){pick(ph[0].object); return;}
   if(hits.length){let o=hits[0].object; while(o&&!o.userData.info) o=o.parent; if(o){pick(o); return;}}
   clearPick(); renderSide(null);});
-function clearPick(){ if(box){scene.remove(box); box=null;} picked=null; dirty=true;}
+let DHL=null; const DHM=new THREE.MeshBasicMaterial({color:0xff7a00,transparent:true,opacity:0.6,depthTest:false});
+function clearPick(){ if(DHL){scene.remove(DHL); DHL=null;} if(box){scene.remove(box); box=null;} picked=null; dirty=true;}
 function pick(o){clearPick(); picked=o; box=new THREE.BoxHelper(o,0x1f6f9a); if(o.material===pickMat){box=new THREE.BoxHelper(new THREE.Mesh(o.geometry),0x1f6f9a); box.matrixAutoUpdate=false; o.updateMatrixWorld(); box.update(new THREE.Mesh(o.geometry)); box.applyMatrix4(o.matrixWorld);} box.material.depthTest=false; box.renderOrder=20; scene.add(box); dirty=true;
+  if(o.userData.info&&o.userData.info.drawer){o.updateMatrixWorld(); DHL=new THREE.Mesh(o.geometry,DHM); DHL.matrixAutoUpdate=false; DHL.matrix.copy(o.matrixWorld); DHL.renderOrder=21; scene.add(DHL);}
   const info=o.userData.info; if(info.z){ selectZone(info.z,false); return;} renderSide({item:info});}
 function zoneOfCell(c){return (DATA.CELLLOC[c]||'').split('/').filter(Boolean);}
 function esc(t){return String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[m]);}
@@ -941,6 +947,10 @@ function go(t){const i=t.indexOf(':'), k=i<0?t:t.slice(0,i), v=i<0?'':t.slice(i+
   if(k==='zone'){selectZone(v); return;}
   if(k==='cell'){const z=zoneOfCell(v)[0]; document.querySelectorAll('#zones button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z===z)); highlightZone(z||null); clearPick(); if(z){const {c,s}=zoneCenter(z); flyTo(new THREE.Vector3(c.x,0.8,c.z),OFF[viewMode].clone(),fitZoom(s,0.8));} renderSide({cell:v}); return;}
   if(k==='key'){const o=OBJ[v]; if(!o) return; document.querySelectorAll('#zones button').forEach(b=>b.setAttribute('aria-pressed','false')); highlightZone(null); pick(o); flyToObj(o); return;}
+  if(k==='drw'){const o=DRW.find(m=>m.userData.info.drawer===v); if(!o) return; document.querySelectorAll('#zones button').forEach(b=>b.setAttribute('aria-pressed','false')); highlightZone(null);
+    if(viewMode==='top'){viewMode='iso'; ['iso','so','top'].forEach(q=>document.getElementById('v-'+q).setAttribute('aria-pressed',q==='iso')); controls.maxPolarAngle=Math.PI*0.47;}
+    pick(o); o.updateMatrixWorld(); const c=new THREE.Vector3().setFromMatrixPosition(o.matrixWorld), q=new THREE.Quaternion(); o.parent.getWorldQuaternion(q);
+    const nrm=o.userData.nl.clone().applyQuaternion(q).normalize(); flyTo(c,nrm.multiplyScalar(26).add(new THREE.Vector3(0,30,0)),fitZoom(3.2,0.8)); return;}
   if(k==='close'){document.querySelectorAll('#zones button').forEach(b=>b.setAttribute('aria-pressed','false')); highlightZone(null); clearPick(); renderSide(null);}}
 // ---------- ficha ----------
 const lkList=a=>`<ul class="links">${a.map(([t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(t)}</b><small>${esc(hostOf(u))}</small></a></li>`).join('')}</ul>`;
@@ -967,6 +977,12 @@ function renderSideNew(sel){
       <p>${Object.entries(cnt).map(([s,n])=>`<span class="st"><i style="background:${STCOL[s]||STCOL['']}"></i>${n} ${esc((ST[s]||'sin estado').toLowerCase())}</span>`).join(' ')}</p></div>
      <div class="sec"><h2>Elementos · ${L.length}</h2><ul class="rows">${L.map(e=>elRow(c,e,{short:true,loc:true})).join('')}</ul></div>
      <div class="sec"><h2>Enlaces</h2>${lkList([[`=${c} en el Mapa FBS`,URLS.map+'#'+cHash(c)],...(c.startsWith('ELE')?[['Pañol · contenido de los muebles de electrónica',URLS.panol]]:[])])}</div>`; return;}
+  if(sel.item&&sel.item.drawer){const it=sel.item, d=it.drawer, [cj,cc]=d.split('-'), re=new RegExp('cajonera '+cj+', cajón '+cc+'(?![0-9])'), L=(EL['ELE.04']||[]).filter(e=>re.test(e[7]||''));
+    side.innerHTML=`<div class="fx">${crumbs(['Z2'],'ELE.04')}<h2 style="margin-top:10px">Cajón · isla B-1 de soldadura</h2><h3>${esc(d)}</h3>
+      <p><span class="code">=ELE.04-B1-${esc(d)}</span> <span class="code">+Z2</span></p>
+      <dl class="dims"><dt>Medidas (cm)</dt><dd>${esc(it.dims)}</dd><dt>Enlace directo</dt><dd class="sm">#B1-${esc(d)}</dd></dl>
+      <div class="acts"><button data-go="drw:${esc(d)}">Encuadrar</button>${OBJ['B-1']?'<button data-go="key:B-1">Ver isla B-1</button>':''}<button data-go="cell:ELE.04">Ver célula</button></div></div>
+     <div class="sec"><h2>Contiene · ${L.length}</h2>${L.length?`<ul class="rows">${L.map(e=>elRow('ELE.04',e,{short:true,parts:true})).join('')}</ul>`:'<p class="muted">Cajón vacío o sin contenido asignado en la FBS.</p>'}</div>`; return;}
   const it=sel.item, {n,c}=it, key=it.key||n, o=(picked&&picked.userData.info===it)?picked:OBJ[key], z=o?(o.userData.zone||zoneOfObj(o)):zoneOfCell(c)[0], dm=dimsOf(it), r0=contOf(key);
   const selfs=r0?r0.selfs:[], inner=r0?r0.inner:[], e0=selfs[0]&&selfs[0].e;
   const ext=[]; [...selfs,...inner].forEach(({c:cc,e})=>(LINKS[cc+'-'+e[0]]||[]).forEach(x=>ext.push(x)));
@@ -998,6 +1014,7 @@ const norm=t=>String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const IDX=[]; const addIdx=(k,t,s,goT)=>IDX.push({k,t,s,go:goT,n:norm(k+' '+t+' '+(s||''))});
 Object.keys(ZDESC).forEach(z=>addIdx('+'+z,ZL[z]?ZL[z][2]:ZDESC[z].n,'Zona · '+String(ZDESC[z].a).replace('.',',')+' m²','zone:'+z));
 Object.keys(CELLN).forEach(c=>{ if(EL[c]||DATA.CELLLOC[c]) addIdx('='+c,CELLN[c],'Célula'+(DATA.CELLLOC[c]?' · +'+DATA.CELLLOC[c]:''),'cell:'+c);});
+DRW.forEach(m=>{const d=m.userData.info.drawer; addIdx('B1-'+d,'Cajón '+d+' · isla B-1','=ELE.04 · +Z2','drw:'+d);});
 Object.entries(OBJ).forEach(([k,o])=>{ if(k==='SF') return; addIdx(o.userData.info.c?'='+o.userData.info.c:'',nameOf(o),(o.userData.zone?'+'+o.userData.zone+' · ':'')+'en el modelo','key:'+k);});
 Object.entries(EL).forEach(([c,L])=>L.forEach(e=>{const id=c+'-'+e[0], k=KEYOF[id]; addIdx('='+id,e[1],(ST[e[4]]||'')+(k?' · '+nameOf(OBJ[k]):''),k?'key:'+k:'cell:'+c);}));
 const q=document.getElementById('q'), sr=document.getElementById('sr'); let srI=-1, srR=[];
@@ -1097,7 +1114,7 @@ function setFlows(on){FLOWON=on; FLG.visible=on; const b=document.getElementById
 {const b=document.getElementById('t-flows'); if(b) b.addEventListener('click',()=>setFlows(!FLOWON));}
 setTheme('real');
 // ---------- enlace directo: #Z3 abre una zona, #SUS-01 una célula ----------
-function fromHash(){const h=(location.hash||'').slice(1); let m; if(ZDESC[h]) go('zone:'+h); else if((m=h.match(/^([A-Z]{3})-(\d{2})$/))&&CELLN[m[1]+'.'+m[2]]) go('cell:'+m[1]+'.'+m[2]);}
+function fromHash(){const h=(location.hash||'').slice(1); let m; if(ZDESC[h]) go('zone:'+h); else if((m=h.match(/^([A-Z]{3})-(\d{2})$/))&&CELLN[m[1]+'.'+m[2]]) go('cell:'+m[1]+'.'+m[2]); else if((m=decodeURIComponent(h).match(/^(?:=?ELE\.04-)?B1-(CJ[1-4]-C[1-3])$/i))) go('drw:'+m[1].toUpperCase());}
 window.addEventListener('hashchange',fromHash);
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{LABELS.forEach(s=>s.userData.draw&&s.userData.draw()); dirty=true;});
 // loop
