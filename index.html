@@ -1119,7 +1119,7 @@ function setFlows(on){FLOWON=on; FLG.visible=on; const b=document.getElementById
 {const b=document.getElementById('t-flows'); if(b) b.addEventListener('click',()=>setFlows(!FLOWON));}
 setTheme('real');
 // ---------- enlace directo: #Z3 abre una zona, #SUS-01 una célula ----------
-function fromHash(){const h=(location.hash||'').slice(1); let m; if(ZDESC[h]) go('zone:'+h); else if((m=h.match(/^([A-Z]{3})-(\d{2})$/))&&CELLN[m[1]+'.'+m[2]]) go('cell:'+m[1]+'.'+m[2]); else if((m=decodeURIComponent(h).match(/^(?:=?ELE\.04-)?B1-(CJ[1-4]-C[1-3])$/i))) go('drw:'+m[1].toUpperCase());}
+function fromHash(){const h=(location.hash||'').slice(1); let m; if(ZDESC[h]) go('zone:'+h); else if((m=h.match(/^([A-Z]{3})-(\d{2})$/))&&CELLN[m[1]+'.'+m[2]]) go('cell:'+m[1]+'.'+m[2]); else if((m=decodeURIComponent(h).match(/^(?:=?ELE\.04-)?B1-(CJ[1-4]-C[1-3])$/i))) go('drw:'+m[1].toUpperCase()); else if(/^(?:=?ELE\.04-)?B-?1$/i.test(h)&&OBJ['B-1']) go('key:B-1');}
 window.addEventListener('hashchange',fromHash);
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{LABELS.forEach(s=>s.userData.draw&&s.userData.draw()); dirty=true;});
 // loop
