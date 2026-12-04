@@ -955,8 +955,12 @@ function go(t){const i=t.indexOf(':'), k=i<0?t:t.slice(0,i), v=i<0?'':t.slice(i+
 // ---------- ficha ----------
 const lkList=a=>`<ul class="links">${a.map(([t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(t)}</b><small>${esc(hostOf(u))}</small></a></li>`).join('')}</ul>`;
 const lkInline=id=>LINKS[id]?`<div class="lks">${LINKS[id].map(([t,u])=>`<a class="lk" href="${esc(u)}" target="_blank" rel="noopener">${esc(t.split(' · ').pop())}</a>`).join('')}</div>`:'';
-function elRow(c,e,opts={}){const id=c+'-'+e[0], k=KEYOF[id], here=opts.self===k, tag=k&&!here?'button':'div';
-  return `<li><${tag} class="row"${k&&!here?` data-go="key:${esc(k)}" title="Ubicar en el modelo"`:''}><span class="c">${opts.short?'-'+esc(e[0]):'='+esc(id)}</span><span><b>${esc(e[1])}</b>${e[3]&&e[3]>1?' · ×'+e[3]:''} ${stChip(e[4])}${opts.parts&&(e[6]||[]).length?`<small>${e[6].map(([a,t])=>esc(a+' '+t)).join(' · ')}</small>`:''}${opts.loc&&e[7]?`<small>${esc(e[7])}</small>`:''}</span></${tag}>${lkInline(id)}</li>`;}
+const PAGES='https://maximiliano-dsn.github.io/Fabs/';
+function drwOf(c,e){ if(c!=='ELE.04') return null; const t=e[7]||''; let m=t.match(/cajonera (CJ[1-4]), cajón (C[1-3])/); if(m&&!/repartido/.test(t)) return m[1]+'-'+m[2];
+  if(e[0].startsWith('KS')||(m=t.match(/dentro de -B1-KS([1-4])/))) return 'CJ'+(m?m[1]:e[0].slice(-1))+'-C2'; return null;}
+function drwDesc(d){const [cj,cc]=d.split('-'), n=+cj[2]; return `Isla B-1 · lado ${n<=2?'de las estaciones DM 8586 (rojas)':'de las estaciones Baku 878L (azules)'} · cajonera ${cj} (${n%2?'primera':'segunda'} de ese lado) · cajón ${cc} (${({C1:'superior',C2:'del medio',C3:'inferior, el más profundo'})[cc]})`;}
+function elRow(c,e,opts={}){const id=c+'-'+e[0], dw=drwOf(c,e), k=KEYOF[id], here=opts.self===k, toD=dw&&opts.drw!==dw, tag=(k&&!here)||toD?'button':'div';
+  return `<li><${tag} class="row"${toD?` data-go="drw:${esc(dw)}" title="Ver el cajón ${esc(dw)} en el modelo"`:k&&!here?` data-go="key:${esc(k)}" title="Ubicar en el modelo"`:''}><span class="c">${opts.short?'-'+esc(e[0]):'='+esc(id)}</span><span><b>${esc(e[1])}</b>${e[3]&&e[3]>1?' · ×'+e[3]:''} ${stChip(e[4])}${opts.parts&&(e[6]||[]).length?`<small>${e[6].map(([a,t])=>esc(a+' '+t)).join(' · ')}</small>`:''}${opts.loc&&e[7]?`<small>${esc(e[7])}</small>`:''}${toD?`<small>📍 Cajón ${esc(dw)} · ver en el modelo</small>`:''}</span></${tag}>${lkInline(id)}</li>`;}
 const crumbs=(zs,c)=>`<div class="crumbs"><button data-go="home" title="Todo el FabLab">FAB26</button>${zs.filter(Boolean).map(z=>`<button data-go="zone:${z}" title="${esc(ZDESC[z].n)}">+${z}</button>`).join('')}${c?`<button data-go="cell:${c}" title="${esc(CELLN[c]||'')}">=${c}</button>`:''}<button class="x" data-go="close" aria-label="Cerrar ficha" title="Cerrar">×</button></div>`;
 function renderSideNew(sel){
   side.classList.toggle('empty',!sel&&!(typeof MOVE!=='undefined'&&MOVE&&MOVED.size));
@@ -977,12 +981,12 @@ function renderSideNew(sel){
       <p>${Object.entries(cnt).map(([s,n])=>`<span class="st"><i style="background:${STCOL[s]||STCOL['']}"></i>${n} ${esc((ST[s]||'sin estado').toLowerCase())}</span>`).join(' ')}</p></div>
      <div class="sec"><h2>Elementos · ${L.length}</h2><ul class="rows">${L.map(e=>elRow(c,e,{short:true,loc:true})).join('')}</ul></div>
      <div class="sec"><h2>Enlaces</h2>${lkList([[`=${c} en el Mapa FBS`,URLS.map+'#'+cHash(c)],...(c.startsWith('ELE')?[['Pañol · contenido de los muebles de electrónica',URLS.panol]]:[])])}</div>`; return;}
-  if(sel.item&&sel.item.drawer){const it=sel.item, d=it.drawer, [cj,cc]=d.split('-'), re=new RegExp('cajonera '+cj+', cajón '+cc+'(?![0-9])'), L=(EL['ELE.04']||[]).filter(e=>re.test(e[7]||''));
+  if(sel.item&&sel.item.drawer){const it=sel.item, d=it.drawer, [cj,cc]=d.split('-'), re=new RegExp('cajonera '+cj+', cajón '+cc+'(?![0-9])'), L=(EL['ELE.04']||[]).filter(e=>re.test(e[7]||'')), url=PAGES+'#B1-'+d;
     side.innerHTML=`<div class="fx">${crumbs(['Z2'],'ELE.04')}<h2 style="margin-top:10px">Cajón · isla B-1 de soldadura</h2><h3>${esc(d)}</h3>
       <p><span class="code">=ELE.04-B1-${esc(d)}</span> <span class="code">+Z2</span></p>
-      <dl class="dims"><dt>Medidas (cm)</dt><dd>${esc(it.dims)}</dd><dt>Enlace directo</dt><dd class="sm">#B1-${esc(d)}</dd></dl>
-      <div class="acts"><button data-go="drw:${esc(d)}">Encuadrar</button>${OBJ['B-1']?'<button data-go="key:B-1">Ver isla B-1</button>':''}<button data-go="cell:ELE.04">Ver célula</button></div></div>
-     <div class="sec"><h2>Contiene · ${L.length}</h2>${L.length?`<ul class="rows">${L.map(e=>elRow('ELE.04',e,{short:true,parts:true})).join('')}</ul>`:'<p class="muted">Cajón vacío o sin contenido asignado en la FBS.</p>'}</div>`; return;}
+      <dl class="dims"><dt>Dónde está</dt><dd class="sm">${esc(drwDesc(d))}</dd><dt>Medidas (cm)</dt><dd>${esc(it.dims)}</dd><dt>Enlace directo</dt><dd class="sm"><a href="${esc(url)}" target="_blank" rel="noopener">${esc(url.replace('https://',''))}</a></dd></dl>
+      <div class="acts"><button data-go="drw:${esc(d)}">Encuadrar</button><button data-copy="${esc(url)}">Copiar enlace</button>${OBJ['B-1']?'<button data-go="key:B-1">Ver isla B-1</button>':''}<button data-go="cell:ELE.04">Ver célula</button></div></div>
+     <div class="sec"><h2>Qué encontrarás dentro · ${L.length}</h2>${L.length?`<ul class="rows">${L.map(e=>elRow('ELE.04',e,{short:true,parts:true,drw:d})).join('')}</ul>`:'<p class="muted">Cajón vacío o sin contenido asignado en la FBS.</p>'}</div>`; return;}
   const it=sel.item, {n,c}=it, key=it.key||n, o=(picked&&picked.userData.info===it)?picked:OBJ[key], z=o?(o.userData.zone||zoneOfObj(o)):zoneOfCell(c)[0], dm=dimsOf(it), r0=contOf(key);
   const selfs=r0?r0.selfs:[], inner=r0?r0.inner:[], e0=selfs[0]&&selfs[0].e;
   const ext=[]; [...selfs,...inner].forEach(({c:cc,e})=>(LINKS[cc+'-'+e[0]]||[]).forEach(x=>ext.push(x)));
@@ -1002,7 +1006,8 @@ function renderSideNew(sel){
      ${inner.length?`<h3 class="sub">Equipos y elementos que lleva</h3><ul class="rows">${inner.map(({c:cc,e})=>elRow(cc,e,{self:key,parts:true})).join('')}</ul>`:''}
      ${parts.length?`<h3 class="sub">Partes del mueble</h3><ul class="rows">${parts.join('')}</ul>`:''}</div>`:''}
    ${others.length?`<div class="sec"><h2>Resto de =${c} · ${others.length}</h2><ul class="rows">${others.map(e=>elRow(c,e,{short:true})).join('')}</ul></div>`:''}`;}
-side.addEventListener('click',e=>{const b=e.target.closest('[data-go]'); if(b) go(b.dataset.go);});
+side.addEventListener('click',e=>{const cp=e.target.closest('[data-copy]'); if(cp){const u=cp.dataset.copy; (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{cp.textContent='Enlace copiado ✓';},()=>{prompt('Copia el enlace:',u);}); return;}
+  const b=e.target.closest('[data-go]'); if(b) go(b.dataset.go);});
 // ---------- enlaces del menú Más ----------
 document.getElementById('morelinks').innerHTML=`<h4>Proyecto FAB26</h4>`+[['Mapa FBS','estructura, códigos e interfaces',URLS.map],['Estado FAB26','tablero resumen para el equipo',URLS.dash],['Pañol','qué va en cada mueble y cajón',URLS.panol],['Inventario','equipos y herramientas',URLS.inv],['Realidad aumentada','modelo base en tu espacio',URLS.ar],['Opción E','modelo alternativo de presentación',URLS.optE]].map(([t,s,u])=>`<a href="${u}" target="_blank" rel="noopener"><b>${t} ↗</b><small>${s}</small></a>`).join('');
 const POPS=[...document.querySelectorAll('details.pop')];
@@ -1016,7 +1021,7 @@ Object.keys(ZDESC).forEach(z=>addIdx('+'+z,ZL[z]?ZL[z][2]:ZDESC[z].n,'Zona · '+
 Object.keys(CELLN).forEach(c=>{ if(EL[c]||DATA.CELLLOC[c]) addIdx('='+c,CELLN[c],'Célula'+(DATA.CELLLOC[c]?' · +'+DATA.CELLLOC[c]:''),'cell:'+c);});
 DRW.forEach(m=>{const d=m.userData.info.drawer; addIdx('B1-'+d,'Cajón '+d+' · isla B-1','=ELE.04 · +Z2','drw:'+d);});
 Object.entries(OBJ).forEach(([k,o])=>{ if(k==='SF') return; addIdx(o.userData.info.c?'='+o.userData.info.c:'',nameOf(o),(o.userData.zone?'+'+o.userData.zone+' · ':'')+'en el modelo','key:'+k);});
-Object.entries(EL).forEach(([c,L])=>L.forEach(e=>{const id=c+'-'+e[0], k=KEYOF[id]; addIdx('='+id,e[1],(ST[e[4]]||'')+(k?' · '+nameOf(OBJ[k]):''),k?'key:'+k:'cell:'+c);}));
+Object.entries(EL).forEach(([c,L])=>L.forEach(e=>{const id=c+'-'+e[0], k=KEYOF[id]; const dw=drwOf(c,e); addIdx('='+id,e[1],(ST[e[4]]||'')+(dw?' · cajón '+dw:k?' · '+nameOf(OBJ[k]):''),dw?'drw:'+dw:k?'key:'+k:'cell:'+c);}));
 const q=document.getElementById('q'), sr=document.getElementById('sr'); let srI=-1, srR=[];
 function srShow(){const t=norm(q.value.trim()); if(!t){sr.hidden=true; q.setAttribute('aria-expanded','false'); return;} const ws=t.split(/\s+/);
   srR=IDX.filter(x=>ws.every(w=>x.n.includes(w))).sort((a,b)=>(norm(b.t).startsWith(ws[0])-norm(a.t).startsWith(ws[0]))||(a.go.startsWith('key')?0:1)-(b.go.startsWith('key')?0:1)).slice(0,12); srI=srR.length?0:-1;
