@@ -1,82 +1,83 @@
-id,nombre,familia,principio,desarme,equipo,materiales,une_distintos,cargas,sella,elegir,evitar,madurez,fuente
-liquido,"Líquido (cola, cianoacrilato, anaeróbico)",A,material,permanente,ninguno,madera|metal|plastico|papel,si,corte,no,"Piezas ajustadas, control manual",Hay holguras grandes,establecido,
-gel,Gel,A,material,permanente,ninguno,madera|metal|plastico|papel,si,corte,no,Superficies verticales,Necesitas que penetre por capilaridad,establecido,
-pasta-de-1-componente-en-cartucho,"Pasta de 1 componente en cartucho (silicona, MS, poliuretano)",A,material,dano,manual,madera|metal|plastico|vidrio|espuma,si,corte|traccion,si,"Cordones, sellado, movimiento",La junta es ancha y cerrada: cura con humedad,establecido,
-pasta-de-2-componentes-con-boquilla-mezcladora,"Pasta de 2 componentes con boquilla mezcladora (epóxico, MMA)",A,material,permanente,manual,madera|metal|plastico|vidrio,si,corte|traccion,si,"Carga estructural, holguras",Son dosis mínimas: se pierde la boquilla,establecido,
-masilla-amasable,Masilla amasable (epóxica),A,material,permanente,ninguno,madera|metal|plastico,si,corte,si,"Reparar, modelar, rellenar",Importa el espesor,establecido,
-masilla-removible,Masilla removible,A,material,libre,ninguno,madera|metal|plastico|papel|vidrio,si,corte,no,Fijación temporal liviana,Hay carga constante,establecido,
-contacto-con-brocha-o-spray,Contacto con brocha o spray,A,material,dano,manual,madera|metal|textil|papel|espuma,si,corte,no,"Láminas, espuma, cuero",Hay que reposicionar,establecido,
-cemento-solvente,Cemento solvente,A,material,permanente,ninguno,plastico,no,corte|traccion,si,"Plásticos solubles: acrílico, PVC, ABS",El plástico es PE o PP,establecido,
-hot-melt-en-barra-o-pellet,Hot melt en barra o pellet,A,material,dano,manual,madera|plastico|textil|papel|espuma,si,corte,no,"Prototipos, montaje inmediato",Hay calor o carga constante,establecido,
-hot-melt-reactivo,Hot melt reactivo (PUR),A,material,permanente,maquina,madera|plastico|textil|papel|espuma,si,corte|traccion,si,Agarre rápido con resistencia final alta,El volumen es bajo,establecido,
-polvo-activado-con-calor,Polvo activado con calor,A,material,dano,manual,textil|papel,si,corte,no,"Textiles, transferencias",El material no tolera calor,establecido,
-adhesivo-uv,Adhesivo UV,A,material,permanente,manual,vidrio|plastico|metal,si,corte|traccion,si,"Vidrio y plástico transparente, unión limpia. Cura con lámpara o sol",La luz no llega a la unión,establecido,
-cinta-de-una-cara,Cinta de una cara,B,material,dano,ninguno,madera|metal|plastico|papel|vidrio,si,corte,no,"Cerrar, proteger, enmascarar",Necesitas ocultar la unión,establecido,
-doble-faz-con-soporte,Doble faz con soporte,B,material,dano,ninguno,madera|metal|plastico|papel|vidrio,si,corte,no,"Unir planos, montaje rápido",La superficie es rugosa,establecido,
-transferencia,Transferencia (solo adhesivo),B,material,dano,ninguno,metal|plastico|papel|vidrio,si,corte,no,Laminar gráficas y láminas finas,Hay que rellenar holguras,establecido,
-espuma-doble-faz,Espuma doble faz (incluye acrílica tipo VHB),B,material,dano,ninguno,metal|plastico|vidrio,si,corte|traccion,si,"Paneles, letreros, materiales con distinta dilatación",Hay pelado o peso constante sin apoyo,establecido,
-tira-removible-por-estiramiento,Tira removible por estiramiento,B,material,dano,ninguno,madera|metal|plastico|vidrio,si,corte,no,"Colgar objetos livianos. Se pierde la tira, pero no deja residuo",La pared es frágil o rugosa,establecido,
-troquelado,"Troquelado (puntos, marcos, siluetas)",B,material,dano,ninguno,metal|plastico|papel|vidrio,si,corte,si,Series y formas repetidas,El diseño aún cambia,establecido,
-film-termoadhesivo,Film termoadhesivo,B,material,dano,manual,madera|textil|papel,si,corte,no,"Telas, chapas, laminados",El material no tolera calor,establecido,
-film-epoxico-estructural,Film epóxico estructural,B,material,permanente,maquina,metal|plastico,si,corte|traccion,si,Compuestos y paneles tipo sándwich,No tienes horno ni presión,establecido,
-papel-engomado,Papel engomado,B,material,dano,ninguno,madera|papel,si,corte,no,Embalaje y chapa de madera,Hay humedad,establecido,
-adhesivo-microencapsulado-en-rosca,Adhesivo microencapsulado en rosca,B,material,dano,manual,metal,no,corte|traccion,no,Tornillos que no deben soltarse. Se usa una sola vez,Se desarma seguido,establecido,https://accu-components.com/us/p/521-preapplied-thread-lock-types-benefits
-velcro,Velcro (gancho y felpa),C,forma,libre,ninguno,madera|metal|plastico|textil|espuma,si,corte,no,"Textiles, ajuste variable",Hay pelusa o debe ser silencioso,establecido,
-broche-de-hongo,Broche de hongo (tipo Dual Lock),C,forma,libre,ninguno,madera|metal|plastico|vidrio,si,corte|traccion,no,"Paneles rígidos, fijación oculta",Se abre a diario por años,establecido,https://www.3m.com/3M/en_XW/p/d/v000057439/
-cierre-o-cremallera,Cierre o cremallera,C,forma,libre,manual,textil,si,corte|traccion|pelado,no,"Fundas, bordes largos",La curva es muy cerrada,establecido,
-cinta-de-broches,Cinta de broches,C,forma,libre,manual,textil,si,corte,no,Textil desmontable,Hay carga continua,establecido,
-perfil-a-presion,Perfil a presión (tipo zip plástico),C,forma,libre,ninguno,plastico|pepp|textil,si,corte,si,"Bolsas, sellado liviano",Hay presión interna,establecido,
-cinta-magnetica,Cinta magnética,C,fuerza,libre,ninguno,madera|metal|plastico|papel|vidrio,si,traccion,no,"Gráfica, tapas livianas",Hay corte: tiende a deslizar,establecido,
-burlete-o-perfil-de-goma,Burlete o perfil de goma,C,forma|fuerza,libre,ninguno,madera|metal|plastico|pepp|vidrio|espuma,si,,si,"Vidrios, cantos, sellado",Debe cargar peso,establecido,
-perfil-ranurado-de-aluminio,Perfil ranurado de aluminio,C,forma|fuerza,libre,manual,metal|plastico|madera|vidrio,si,corte|traccion,no,Estructuras modulares,El peso o el costo mandan,establecido,
-perno-y-tuerca,Perno y tuerca,D,fuerza|forma,libre,manual,madera|metal|plastico|pepp,si,corte|traccion|pelado,no,"Carga alta, mantención",Solo hay acceso por un lado,establecido,
-tornillo-autorroscante,Tornillo autorroscante,D,forma|fuerza,pocas,manual,madera|metal|plastico|pepp,si,corte|traccion|pelado,no,"Madera, plástico, chapa",Se desarma muchas veces,establecido,
-tornillo-con-parche-de-nylon,Tornillo con parche de nylon,D,fuerza|forma,pocas,manual,metal,si,corte|traccion|pelado,no,Vibración con desarme ocasional,Se abre seguido o hay calor alto,establecido,https://accu-components.com/us/p/521-preapplied-thread-lock-types-benefits
-inserto-roscado,"Inserto roscado (térmico, a presión, atornillado)",D,forma|fuerza,libre,manual,madera|metal|plastico|pepp,si,corte|traccion|pelado,no,"Plástico, impresión 3D, madera",La pared es muy delgada,establecido,
-tuerca-remachable,Tuerca remachable,D,forma,libre,manual,metal|plastico,si,corte|traccion,no,Chapa con acceso por un lado,El material es blando,establecido,
-remache-ciego,Remache ciego,D,forma|fuerza,dano,manual,metal|plastico|pepp,si,corte|pelado,no,"Chapa, acceso por un lado",Debe quedar liso,establecido,
-pasador-chaveta-anillo-de-retencion,"Pasador, chaveta, anillo de retención",D,forma,libre,manual,metal|plastico|pepp|madera,si,corte,no,"Ejes, posicionamiento",No hay tolerancia fina,establecido,
-tarugo-galleta-domino,"Tarugo, galleta, dominó",D,forma|material,permanente,manual,madera,no,corte|traccion,no,Madera y tableros. Normalmente se encola,Debe desarmarse,establecido,
-excentrica-de-mueble,Excéntrica de mueble,D,fuerza|forma,pocas,manual,madera,no,corte|traccion,no,Muebles planos,El tablero es muy delgado o se desarma muchas veces,establecido,
-clavo-grapa-corchete,"Clavo, grapa, corchete",D,fuerza|forma,dano,manual,madera|textil|papel|espuma,si,corte,no,Madera y tapicería rápida,Hay tracción directa,establecido,
-clip-abrazadera-prensa,"Clip, abrazadera, prensa",D,fuerza,libre,ninguno,madera|metal|plastico|pepp|textil|papel|espuma,si,corte|traccion,no,"Tubos, cables, papel",Hay vibración sin seguro,establecido,
-remache-plastico-arbol-de-navidad,"Remache plástico, árbol de navidad",D,forma,dano,ninguno,metal|plastico|pepp|textil|madera,si,corte|traccion,no,Paneles y tapices,Hay carga alta,establecido,
-cierre-de-cuarto-de-vuelta-pestillo,"Cierre de cuarto de vuelta, pestillo",D,forma|fuerza,libre,ninguno,madera|metal|plastico|pepp,si,corte|traccion,no,Tapas de acceso frecuente,El costo manda,establecido,
-iman,Imán,D,fuerza,libre,ninguno,madera|metal|plastico|pepp|textil,si,traccion,no,"Tapas, alineación",Hay calor o electrónica sensible,establecido,
-ventosa,Ventosa,D,fuerza,libre,ninguno,vidrio|metal|plastico,si,traccion,no,Vidrio y superficies lisas,Debe durar meses,establecido,
-snap-fit,"Snap-fit (voladizo, anular, torsión)",E,forma,libre,ninguno,plastico|pepp,si,traccion|corte,no,Carcasas plásticas. Puede ser permanente según el ángulo,El material es frágil o la capa impresa queda en flexión,establecido,
-encaje-de-madera,"Encaje de madera (espiga, cola de milano, dedos)",E,forma,libre,manual,madera,no,corte|traccion,no,"Muebles, cajas. Encolado pasa a ser permanente",La veta queda corta,establecido,
-ranura-y-lengueta-en-plancha,Ranura y lengüeta en plancha,E,forma|fuerza,libre,maquina,madera|metal|plastico|pepp|papel,si,corte,no,Prototipos planos en láser o CNC,El espesor real varía,establecido,
-ajuste-a-presion,Ajuste a presión,E,fuerza,dano,manual,metal|plastico|madera,si,corte|traccion,no,"Rodamientos, ejes, insertos",El plástico se relaja con el tiempo,establecido,
-ajuste-conico,Ajuste cónico,E,fuerza,libre,ninguno,metal|plastico|vidrio,si,corte,no,"Portaherramientas, tubos",Hay tracción sin seguro,establecido,
-bayoneta-o-rosca-propia,Bayoneta o rosca propia,E,forma|fuerza,libre,ninguno,metal|plastico|pepp|vidrio,si,traccion|corte,no,"Tapas, frascos, lentes",No puedes girar la pieza,establecido,
-costura,Costura,F,forma|fuerza,dano,manual,textil|papel|espuma,si,corte|traccion|pelado,no,"Tela, cuero",Debe ser estanco sin sellar,establecido,
-cordon-o-encordado,Cordón o encordado,F,forma|fuerza,libre,ninguno,madera|metal|plastico|pepp|textil|papel|espuma,si,traccion|corte,no,"Ajuste, estructuras tensadas",Se necesita posición exacta,establecido,
-amarracables,Amarracables,F,forma|fuerza,dano,ninguno,madera|metal|plastico|pepp|textil|espuma,si,traccion|corte,no,"Agrupar cables, montaje rápido. Hay versiones reutilizables",Hay sol y no es apto para exterior,establecido,
-alambre,Alambre,F,forma|fuerza,dano,manual,metal|madera,si,traccion|corte,no,"Enfierradura, seguridad de pernos",Puede cortar el material,establecido,
-elastico,Elástico,F,fuerza,libre,ninguno,madera|metal|plastico|pepp|textil|papel|vidrio|espuma,si,traccion,no,Cierre provisorio,Debe durar años tensado,establecido,
-termocontraible,Termocontraíble,F,fuerza,dano,manual,metal|plastico|madera,si,corte,si,"Cables, mangos. Con adhesivo interior también sella",El interior no tolera calor,establecido,
-tejido-o-trenzado,Tejido o trenzado,F,forma|fuerza,dano,manual,textil|papel|plastico,si,traccion|corte,no,Superficies continuas,Hay bordes sin remate,establecido,
-fleje-o-zuncho,Fleje o zuncho,F,forma|fuerza,dano,manual,madera|metal|plastico|pepp|papel,si,traccion,no,Agrupar y embalar,Los cantos son frágiles,establecido,
-soldadura-por-arco,"Soldadura por arco (alambre, varilla, electrodo)",G,material,permanente,maquina,metal,no,corte|traccion|pelado,si,Estructuras metálicas,La lámina es muy fina,establecido,
-soldadura-por-punto,Soldadura por punto,G,material,permanente,maquina,metal,no,corte,no,Chapa traslapada,Debe sellar,establecido,
-soldadura-fuerte,"Soldadura fuerte (varilla, lámina, pasta, preforma)",G,material,dano,manual,metal,no,corte|traccion,si,"Metales distintos, tubos. Se separa con calor",La temperatura de uso es alta,establecido,
-soldadura-blanda,"Soldadura blanda (alambre, pasta)",G,material,dano,manual,metal,no,corte,si,"Electrónica, cobre. Se separa con calor",Hay carga mecánica,establecido,
-ultrasonido,Ultrasonido,G,material,permanente,maquina,plastico|pepp|textil,no,corte|traccion,si,"Plástico en serie, piezas chicas",La pieza es grande o muy curva,establecido,
-vibracion,Vibración,G,material,permanente,maquina,plastico|pepp,no,corte|traccion,si,Termoplásticos grandes,La pieza no puede moverse al soldar,establecido,
-laser-en-plastico,Láser en plástico,G,material,permanente,maquina,plastico|pepp,no,corte|traccion,si,Uniones limpias,Ninguna de las piezas deja pasar el láser,establecido,
-placa-o-aire-caliente,Placa o aire caliente,G,material,permanente,manual,plastico|pepp,no,corte|traccion,si,"Láminas, tubos, estanques",Los plásticos son distintos,establecido,
-selladora-de-bolsas,Selladora de bolsas,G,material,permanente,manual,plastico|pepp,no,corte|traccion,si,Films termoplásticos,El film no funde,establecido,
-friccion-en-madera,Fricción en madera,G,material,permanente,maquina,madera,no,corte,no,Mueble interior sin adhesivo,Hay exterior o humedad,investigacion,https://doi.org/10.4067/s0718-221x2003000200001
-remachado-termico,Remachado térmico (heat staking),G,forma,dano,manual,plastico|pepp|metal,si,corte|traccion,no,Plástico con metal o circuitos,La pieza se repara seguido,establecido,
-sobremoldeo,Sobremoldeo,G,forma|material,permanente,maquina,metal|plastico|pepp|espuma,si,corte|traccion,si,"Mangos, sellos",Debe reciclarse por separado,establecido,
-plegado-pestana-engargolado,"Plegado, pestaña, engargolado",G,forma,permanente,manual,metal|papel,si,corte|traccion,no,"Chapa, cartón",El material se quiebra al doblar,establecido,
-clinchado,Clinchado,G,forma,permanente,maquina,metal,no,corte,no,Chapas sin perforar ni agregar remache,La chapa es poco dúctil,establecido,https://www.mdpi.com/2075-4701/16/1/49
-remache-autoperforante,Remache autoperforante,D,forma,permanente,maquina,metal,no,corte|pelado,no,"Aluminio y chapas de metales mixtos, sin perforar antes",Debe desarmarse: se retira taladrando,industrial,https://www.mdpi.com/2075-4701/16/1/49
-soldadura-por-friccion-agitacion,Soldadura por fricción-agitación,G,material,permanente,maquina,metal,no,corte|traccion,si,Unir metales sin fundirlos,Debe desarmarse o el volumen es bajo,industrial,https://www.mdpi.com/2075-4701/16/1/49
-union-hibrida,"Unión híbrida (adhesivo con remache, punto o tornillo)",A,material|forma,permanente,manual,metal|plastico|madera,si,corte|traccion|pelado,si,"Sellar, repartir carga y fijar de inmediato",Debe repararse o separarse con facilidad,industrial,https://www.twi-global.com/technical-knowledge/published-papers/hybrid-joining-the-best-of-both-worlds-sept-2002
-cinta-que-se-suelta-con-electricidad,Cinta que se suelta con electricidad,B,material,dano,ninguno,metal,si,corte,no,Baterías y componentes que se reemplazan. En el iPhone 16 se suelta con 9 V en 90 segundos,No hay contacto eléctrico. Puede tardar más con los años,comercial,https://support.apple.com/en-ie/120642
-cinta-que-se-suelta-con-laser-calor-o-induccion,"Cinta que se suelta con láser, calor o inducción",B,material,dano,ninguno,metal|plastico|vidrio,si,corte,no,"Pantallas, sensores y baterías",No tienes acceso o equipo para activarla,comercial,https://www.tesa.com/en/about-tesa/press-insights/stories/debonding-on-demand.html
-adhesion-seca-tipo-gecko,Adhesión seca tipo gecko,B,material,libre,ninguno,metal|vidrio|plastico,si,corte,no,"Agarrar y soltar sin residuo, sobre todo en robótica",La superficie es rugosa o está sucia,comercial,https://spectrum.ieee.org/flexiv-gecko-gripper
-pines-metalicos-para-compuestos,Pines metálicos para compuestos,E,forma|material,permanente,maquina,metal|plastico,si,corte|traccion|pelado,no,Unir metal y compuesto sin taladrar fibras,Necesitas un cálculo o inspección estándar,comercial,https://publications.sto.nato.int/publications/STO%20Meeting%20Proceedings/STO-MP-AVT-266/MP-AVT-266-21.pdf
-adhesivo-tipo-vitrimero,Adhesivo tipo vitrímero,A,material,dano,maquina,metal,no,corte,no,Resistencia estructural que se suelta con calor y se vuelve a pegar,Es un producto real: solo se probó un ciclo de repegado,investigacion,https://www.sciencedirect.com/science/article/pii/S2949822826026080
+id,nombre,familia,principio,desarme,equipo,materiales,une_distintos,cargas,sella,elegir,evitar,madurez,fuente,prioritario,resistencia,rapidez,discreta
+cola-para-madera,"Cola para madera (PVA, alifática)",A,material,permanente,manual,madera|papel,si,corte,no,"Madera, MDF y cartón con buen calce",La junta tiene holgura o queda a la intemperie,establecido,,si,3,1,3
+liquido,"Líquido (cianoacrilato, anaeróbico)",A,material,permanente,ninguno,madera|metal|plastico|papel,si,corte,no,"Piezas ajustadas, control manual",Hay holguras grandes,establecido,,si,2,2,3
+gel,Gel,A,material,permanente,ninguno,madera|metal|plastico|papel,si,corte,no,Superficies verticales,Necesitas que penetre por capilaridad,establecido,,no,2,3,3
+pasta-de-1-componente-en-cartucho,"Pasta de 1 componente en cartucho (silicona, MS, poliuretano)",A,material,dano,manual,madera|metal|plastico|vidrio|espuma,si,corte|traccion,si,"Cordones, sellado, movimiento",La junta es ancha y cerrada: cura con humedad,establecido,,si,2,1,2
+pasta-de-2-componentes-con-boquilla-mezcladora,"Pasta de 2 componentes con boquilla mezcladora (epóxico, MMA)",A,material,permanente,manual,madera|metal|plastico|vidrio,si,corte|traccion,si,"Carga estructural, holguras",Son dosis mínimas: se pierde la boquilla,establecido,,si,3,1,2
+masilla-amasable,Masilla amasable (epóxica),A,material,permanente,ninguno,madera|metal|plastico,si,corte,si,"Reparar, modelar, rellenar",Importa el espesor,establecido,,no,2,2,1
+masilla-removible,Masilla removible,A,material,libre,ninguno,madera|metal|plastico|papel|vidrio,si,corte,no,Fijación temporal liviana,Hay carga constante,establecido,,no,1,3,3
+contacto-con-brocha-o-spray,Contacto con brocha o spray,A,material,dano,manual,madera|metal|textil|papel|espuma,si,corte,no,"Láminas, espuma, cuero",Hay que reposicionar,establecido,,si,2,2,3
+cemento-solvente,Cemento solvente,A,material,permanente,ninguno,plastico,no,corte|traccion,si,"Plásticos solubles: acrílico, PVC, ABS",El plástico es PE o PP,establecido,,si,3,2,3
+hot-melt-en-barra-o-pellet,Hot melt en barra o pellet,A,material,dano,manual,madera|plastico|textil|papel|espuma,si,corte,no,"Prototipos, montaje inmediato",Hay calor o carga constante,establecido,,si,1,3,2
+hot-melt-reactivo,Hot melt reactivo (PUR),A,material,permanente,maquina,madera|plastico|textil|papel|espuma,si,corte|traccion,si,Agarre rápido con resistencia final alta,El volumen es bajo,establecido,,no,3,2,3
+polvo-activado-con-calor,Polvo activado con calor,A,material,dano,manual,textil|papel,si,corte,no,"Textiles, transferencias",El material no tolera calor,establecido,,no,1,2,3
+adhesivo-uv,Adhesivo UV,A,material,permanente,manual,vidrio|plastico|metal,si,corte|traccion,si,"Vidrio y plástico transparente, unión limpia. Cura con lámpara o sol",La luz no llega a la unión,establecido,,si,2,3,3
+cinta-de-una-cara,Cinta de una cara,B,material,dano,ninguno,madera|metal|plastico|papel|vidrio,si,corte,no,"Cerrar, proteger, enmascarar",Necesitas ocultar la unión,establecido,,no,1,3,1
+doble-faz-con-soporte,Doble faz con soporte,B,material,dano,ninguno,madera|metal|plastico|papel|vidrio,si,corte,no,"Unir planos, montaje rápido",La superficie es rugosa,establecido,,si,1,3,3
+transferencia,Transferencia (solo adhesivo),B,material,dano,ninguno,metal|plastico|papel|vidrio,si,corte,no,Laminar gráficas y láminas finas,Hay que rellenar holguras,establecido,,no,1,3,3
+espuma-doble-faz,Espuma doble faz (incluye acrílica tipo VHB),B,material,dano,ninguno,metal|plastico|vidrio,si,corte|traccion,si,"Paneles, letreros, materiales con distinta dilatación",Hay pelado o peso constante sin apoyo,establecido,,si,2,3,2
+tira-removible-por-estiramiento,Tira removible por estiramiento,B,material,dano,ninguno,madera|metal|plastico|vidrio,si,corte,no,"Colgar objetos livianos. Se pierde la tira, pero no deja residuo",La pared es frágil o rugosa,establecido,,si,1,3,3
+troquelado,"Troquelado (puntos, marcos, siluetas)",B,material,dano,ninguno,metal|plastico|papel|vidrio,si,corte,si,Series y formas repetidas,El diseño aún cambia,establecido,,no,1,3,3
+film-termoadhesivo,Film termoadhesivo,B,material,dano,manual,madera|textil|papel,si,corte,no,"Telas, chapas, laminados",El material no tolera calor,establecido,,no,1,3,3
+film-epoxico-estructural,Film epóxico estructural,B,material,permanente,maquina,metal|plastico,si,corte|traccion,si,Compuestos y paneles tipo sándwich,No tienes horno ni presión,establecido,,no,3,1,3
+papel-engomado,Papel engomado,B,material,dano,ninguno,madera|papel,si,corte,no,Embalaje y chapa de madera,Hay humedad,establecido,,no,1,2,1
+adhesivo-microencapsulado-en-rosca,Adhesivo microencapsulado en rosca,B,material,dano,manual,metal,no,corte|traccion,no,Tornillos que no deben soltarse. Se usa una sola vez,Se desarma seguido,establecido,https://accu-components.com/us/p/521-preapplied-thread-lock-types-benefits,no,2,3,3
+velcro,Velcro (gancho y felpa),C,forma,libre,ninguno,madera|metal|plastico|textil|espuma,si,corte,no,"Textiles, ajuste variable",Hay pelusa o debe ser silencioso,establecido,,si,1,3,2
+broche-de-hongo,Broche de hongo (tipo Dual Lock),C,forma,libre,ninguno,madera|metal|plastico|vidrio,si,corte|traccion,no,"Paneles rígidos, fijación oculta",Se abre a diario por años,establecido,https://www.3m.com/3M/en_XW/p/d/v000057439/,si,1,3,2
+cierre-o-cremallera,Cierre o cremallera,C,forma,libre,manual,textil,si,corte|traccion|pelado,no,"Fundas, bordes largos",La curva es muy cerrada,establecido,,no,2,1,1
+cinta-de-broches,Cinta de broches,C,forma,libre,manual,textil,si,corte,no,Textil desmontable,Hay carga continua,establecido,,no,1,2,1
+perfil-a-presion,Perfil a presión (tipo zip plástico),C,forma,libre,ninguno,plastico|pepp|textil,si,corte,si,"Bolsas, sellado liviano",Hay presión interna,establecido,,no,1,3,1
+cinta-magnetica,Cinta magnética,C,fuerza,libre,ninguno,madera|metal|plastico|papel|vidrio,si,traccion,no,"Gráfica, tapas livianas",Hay corte: tiende a deslizar,establecido,,no,1,3,2
+burlete-o-perfil-de-goma,Burlete o perfil de goma,C,forma|fuerza,libre,ninguno,madera|metal|plastico|pepp|vidrio|espuma,si,,si,"Vidrios, cantos, sellado",Debe cargar peso,establecido,,si,1,2,1
+perfil-ranurado-de-aluminio,Perfil ranurado de aluminio,C,forma|fuerza,libre,manual,metal|plastico|madera|vidrio,si,corte|traccion,no,Estructuras modulares,El peso o el costo mandan,establecido,,no,3,2,1
+perno-y-tuerca,Perno y tuerca,D,fuerza|forma,libre,manual,madera|metal|plastico|pepp,si,corte|traccion|pelado,no,"Carga alta, mantención",Solo hay acceso por un lado,establecido,,si,3,2,1
+tornillo-autorroscante,Tornillo autorroscante,D,forma|fuerza,pocas,manual,madera|metal|plastico|pepp,si,corte|traccion|pelado,no,"Madera, plástico, chapa",Se desarma muchas veces,establecido,,si,2,3,1
+tornillo-con-parche-de-nylon,Tornillo con parche de nylon,D,fuerza|forma,pocas,manual,metal,si,corte|traccion|pelado,no,Vibración con desarme ocasional,Se abre seguido o hay calor alto,establecido,https://accu-components.com/us/p/521-preapplied-thread-lock-types-benefits,no,3,2,1
+inserto-roscado,"Inserto roscado (térmico, a presión, atornillado)",D,forma|fuerza,libre,manual,madera|metal|plastico|pepp,si,corte|traccion|pelado,no,"Plástico, impresión 3D, madera",La pared es muy delgada,establecido,,si,2,2,2
+tuerca-remachable,Tuerca remachable,D,forma,libre,manual,metal|plastico,si,corte|traccion,no,Chapa con acceso por un lado,El material es blando,establecido,,no,2,2,2
+remache-ciego,Remache ciego,D,forma|fuerza,dano,manual,metal|plastico|pepp,si,corte|pelado,no,"Chapa, acceso por un lado",Debe quedar liso,establecido,,si,2,3,1
+pasador-chaveta-anillo-de-retencion,"Pasador, chaveta, anillo de retención",D,forma,libre,manual,metal|plastico|pepp|madera,si,corte,no,"Ejes, posicionamiento",No hay tolerancia fina,establecido,,no,2,3,1
+tarugo-galleta-domino,"Tarugo, galleta, dominó",D,forma|material,permanente,manual,madera,no,corte|traccion,no,Madera y tableros. Normalmente se encola,Debe desarmarse,establecido,,si,2,1,3
+excentrica-de-mueble,Excéntrica de mueble,D,fuerza|forma,pocas,manual,madera,no,corte|traccion,no,Muebles planos,El tablero es muy delgado o se desarma muchas veces,establecido,,no,2,2,2
+clavo-grapa-corchete,"Clavo, grapa, corchete",D,fuerza|forma,dano,manual,madera|textil|papel|espuma,si,corte,no,Madera y tapicería rápida,Hay tracción directa,establecido,,si,1,3,2
+clip-abrazadera-prensa,"Clip, abrazadera, prensa",D,fuerza,libre,ninguno,madera|metal|plastico|pepp|textil|papel|espuma,si,corte|traccion,no,"Tubos, cables, papel",Hay vibración sin seguro,establecido,,si,1,3,1
+remache-plastico-arbol-de-navidad,"Remache plástico, árbol de navidad",D,forma,dano,ninguno,metal|plastico|pepp|textil|madera,si,corte|traccion,no,Paneles y tapices,Hay carga alta,establecido,,no,1,3,1
+cierre-de-cuarto-de-vuelta-pestillo,"Cierre de cuarto de vuelta, pestillo",D,forma|fuerza,libre,ninguno,madera|metal|plastico|pepp,si,corte|traccion,no,Tapas de acceso frecuente,El costo manda,establecido,,no,2,3,1
+iman,Imán,D,fuerza,libre,ninguno,madera|metal|plastico|pepp|textil,si,traccion,no,"Tapas, alineación",Hay calor o electrónica sensible,establecido,,si,1,3,3
+ventosa,Ventosa,D,fuerza,libre,ninguno,vidrio|metal|plastico,si,traccion,no,Vidrio y superficies lisas,Debe durar meses,establecido,,no,1,3,1
+snap-fit,"Snap-fit (voladizo, anular, torsión)",E,forma,libre,ninguno,plastico|pepp,si,traccion|corte,no,Carcasas plásticas. Puede ser permanente según el ángulo,El material es frágil o la capa impresa queda en flexión,establecido,,si,2,3,3
+encaje-de-madera,"Encaje de madera (espiga, cola de milano, dedos)",E,forma,libre,manual,madera,no,corte|traccion,no,"Muebles, cajas. Encolado pasa a ser permanente",La veta queda corta,establecido,,si,3,1,2
+ranura-y-lengueta-en-plancha,Ranura y lengüeta en plancha,E,forma|fuerza,libre,maquina,madera|metal|plastico|pepp|papel,si,corte,no,Prototipos planos en láser o CNC,El espesor real varía,establecido,,si,2,3,2
+ajuste-a-presion,Ajuste a presión,E,fuerza,dano,manual,metal|plastico|madera,si,corte|traccion,no,"Rodamientos, ejes, insertos",El plástico se relaja con el tiempo,establecido,,no,2,2,3
+ajuste-conico,Ajuste cónico,E,fuerza,libre,ninguno,metal|plastico|vidrio,si,corte,no,"Portaherramientas, tubos",Hay tracción sin seguro,establecido,,no,2,3,2
+bayoneta-o-rosca-propia,Bayoneta o rosca propia,E,forma|fuerza,libre,ninguno,metal|plastico|pepp|vidrio,si,traccion|corte,no,"Tapas, frascos, lentes",No puedes girar la pieza,establecido,,no,2,3,2
+costura,Costura,F,forma|fuerza,dano,manual,textil|papel|espuma,si,corte|traccion|pelado,no,"Tela, cuero",Debe ser estanco sin sellar,establecido,,si,3,1,2
+cordon-o-encordado,Cordón o encordado,F,forma|fuerza,libre,ninguno,madera|metal|plastico|pepp|textil|papel|espuma,si,traccion|corte,no,"Ajuste, estructuras tensadas",Se necesita posición exacta,establecido,,no,1,2,1
+amarracables,Amarracables,F,forma|fuerza,dano,ninguno,madera|metal|plastico|pepp|textil|espuma,si,traccion|corte,no,"Agrupar cables, montaje rápido. Hay versiones reutilizables",Hay sol y no es apto para exterior,establecido,,si,2,3,1
+alambre,Alambre,F,forma|fuerza,dano,manual,metal|madera,si,traccion|corte,no,"Enfierradura, seguridad de pernos",Puede cortar el material,establecido,,no,1,2,1
+elastico,Elástico,F,fuerza,libre,ninguno,madera|metal|plastico|pepp|textil|papel|vidrio|espuma,si,traccion,no,Cierre provisorio,Debe durar años tensado,establecido,,no,1,3,1
+termocontraible,Termocontraíble,F,fuerza,dano,manual,metal|plastico|madera,si,corte,si,"Cables, mangos. Con adhesivo interior también sella",El interior no tolera calor,establecido,,no,1,2,1
+tejido-o-trenzado,Tejido o trenzado,F,forma|fuerza,dano,manual,textil|papel|plastico,si,traccion|corte,no,Superficies continuas,Hay bordes sin remate,establecido,,no,2,1,1
+fleje-o-zuncho,Fleje o zuncho,F,forma|fuerza,dano,manual,madera|metal|plastico|pepp|papel,si,traccion,no,Agrupar y embalar,Los cantos son frágiles,establecido,,no,2,2,1
+soldadura-por-arco,"Soldadura por arco (alambre, varilla, electrodo)",G,material,permanente,maquina,metal,no,corte|traccion|pelado,si,Estructuras metálicas,La lámina es muy fina,establecido,,si,3,2,1
+soldadura-por-punto,Soldadura por punto,G,material,permanente,maquina,metal,no,corte,no,Chapa traslapada,Debe sellar,establecido,,no,2,3,2
+soldadura-fuerte,"Soldadura fuerte (varilla, lámina, pasta, preforma)",G,material,dano,manual,metal,no,corte|traccion,si,"Metales distintos, tubos. Se separa con calor",La temperatura de uso es alta,establecido,,no,3,2,2
+soldadura-blanda,"Soldadura blanda (alambre, pasta)",G,material,dano,manual,metal,no,corte,si,"Electrónica, cobre. Se separa con calor",Hay carga mecánica,establecido,,no,1,2,2
+ultrasonido,Ultrasonido,G,material,permanente,maquina,plastico|pepp|textil,no,corte|traccion,si,"Plástico en serie, piezas chicas",La pieza es grande o muy curva,establecido,,no,2,3,3
+vibracion,Vibración,G,material,permanente,maquina,plastico|pepp,no,corte|traccion,si,Termoplásticos grandes,La pieza no puede moverse al soldar,establecido,,no,3,3,2
+laser-en-plastico,Láser en plástico,G,material,permanente,maquina,plastico|pepp,no,corte|traccion,si,Uniones limpias,Ninguna de las piezas deja pasar el láser,establecido,,no,2,3,3
+placa-o-aire-caliente,Placa o aire caliente,G,material,permanente,manual,plastico|pepp,no,corte|traccion,si,"Láminas, tubos, estanques",Los plásticos son distintos,establecido,,no,2,2,2
+selladora-de-bolsas,Selladora de bolsas,G,material,permanente,manual,plastico|pepp,no,corte|traccion,si,Films termoplásticos,El film no funde,establecido,,no,1,3,2
+friccion-en-madera,Fricción en madera,G,material,permanente,maquina,madera,no,corte,no,Mueble interior sin adhesivo,Hay exterior o humedad,investigacion,https://doi.org/10.4067/s0718-221x2003000200001,no,2,3,3
+remachado-termico,Remachado térmico (heat staking),G,forma,dano,manual,plastico|pepp|metal,si,corte|traccion,no,Plástico con metal o circuitos,La pieza se repara seguido,establecido,,no,2,3,2
+sobremoldeo,Sobremoldeo,G,forma|material,permanente,maquina,metal|plastico|pepp|espuma,si,corte|traccion,si,"Mangos, sellos",Debe reciclarse por separado,establecido,,no,3,2,3
+plegado-pestana-engargolado,"Plegado, pestaña, engargolado",G,forma,permanente,manual,metal|papel,si,corte|traccion,no,"Chapa, cartón",El material se quiebra al doblar,establecido,,no,2,2,2
+clinchado,Clinchado,G,forma,permanente,maquina,metal,no,corte,no,Chapas sin perforar ni agregar remache,La chapa es poco dúctil,establecido,https://www.mdpi.com/2075-4701/16/1/49,no,2,3,2
+remache-autoperforante,Remache autoperforante,D,forma,permanente,maquina,metal,no,corte|pelado,no,"Aluminio y chapas de metales mixtos, sin perforar antes",Debe desarmarse: se retira taladrando,industrial,https://www.mdpi.com/2075-4701/16/1/49,no,3,3,1
+soldadura-por-friccion-agitacion,Soldadura por fricción-agitación,G,material,permanente,maquina,metal,no,corte|traccion,si,Unir metales sin fundirlos,Debe desarmarse o el volumen es bajo,industrial,https://www.mdpi.com/2075-4701/16/1/49,no,3,2,2
+union-hibrida,"Unión híbrida (adhesivo con remache, punto o tornillo)",A,material|forma,permanente,manual,metal|plastico|madera,si,corte|traccion|pelado,si,"Sellar, repartir carga y fijar de inmediato",Debe repararse o separarse con facilidad,industrial,https://www.twi-global.com/technical-knowledge/published-papers/hybrid-joining-the-best-of-both-worlds-sept-2002,no,3,1,1
+cinta-que-se-suelta-con-electricidad,Cinta que se suelta con electricidad,B,material,dano,ninguno,metal,si,corte,no,Baterías y componentes que se reemplazan. En el iPhone 16 se suelta con 9 V en 90 segundos,No hay contacto eléctrico. Puede tardar más con los años,comercial,https://support.apple.com/en-ie/120642,no,2,3,3
+cinta-que-se-suelta-con-laser-calor-o-induccion,"Cinta que se suelta con láser, calor o inducción",B,material,dano,ninguno,metal|plastico|vidrio,si,corte,no,"Pantallas, sensores y baterías",No tienes acceso o equipo para activarla,comercial,https://www.tesa.com/en/about-tesa/press-insights/stories/debonding-on-demand.html,no,2,3,3
+adhesion-seca-tipo-gecko,Adhesión seca tipo gecko,B,material,libre,ninguno,metal|vidrio|plastico,si,corte,no,"Agarrar y soltar sin residuo, sobre todo en robótica",La superficie es rugosa o está sucia,comercial,https://spectrum.ieee.org/flexiv-gecko-gripper,no,1,3,3
+pines-metalicos-para-compuestos,Pines metálicos para compuestos,E,forma|material,permanente,maquina,metal|plastico,si,corte|traccion|pelado,no,Unir metal y compuesto sin taladrar fibras,Necesitas un cálculo o inspección estándar,comercial,https://publications.sto.nato.int/publications/STO%20Meeting%20Proceedings/STO-MP-AVT-266/MP-AVT-266-21.pdf,no,3,1,3
+adhesivo-tipo-vitrimero,Adhesivo tipo vitrímero,A,material,dano,maquina,metal,no,corte,no,Resistencia estructural que se suelta con calor y se vuelve a pegar,Es un producto real: solo se probó un ciclo de repegado,investigacion,https://www.sciencedirect.com/science/article/pii/S2949822826026080,no,3,1,3

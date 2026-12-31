@@ -37,6 +37,10 @@ Para poner varios valores en una celda, sepáralos con `|`, por ejemplo `metal|m
 | `elegir`, `evitar` | Texto libre |
 | `madurez` | `establecido`, `industrial`, `comercial`, `investigacion` |
 | `fuente` | Enlace que empiece con `https://`, o vacío |
+| `prioritario` | `si`, `no`: si es común, probado y fácil de conseguir. Son los que *Elegir* muestra primero |
+| `resistencia` | `1` baja, `2` media, `3` alta |
+| `rapidez` | `1` lenta, `2` media, `3` rápida |
+| `discreta` | `1` se nota, `2` se nota poco, `3` casi no se ve |
 
 ## Columnas de productos
 
