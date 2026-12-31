@@ -10,6 +10,7 @@ cemento-solvente,Cemento solvente,A,material,permanente,ninguno,plastico,no,cort
 hot-melt-en-barra-o-pellet,Hot melt en barra o pellet,A,material,dano,manual,madera|plastico|textil|papel|espuma,si,corte,no,"Prototipos, montaje inmediato",Hay calor o carga constante,establecido,
 hot-melt-reactivo,Hot melt reactivo (PUR),A,material,permanente,maquina,madera|plastico|textil|papel|espuma,si,corte|traccion,si,Agarre rápido con resistencia final alta,El volumen es bajo,establecido,
 polvo-activado-con-calor,Polvo activado con calor,A,material,dano,manual,textil|papel,si,corte,no,"Textiles, transferencias",El material no tolera calor,establecido,
+adhesivo-uv,Adhesivo UV,A,material,permanente,manual,vidrio|plastico|metal,si,corte|traccion,si,"Vidrio y plástico transparente, unión limpia. Cura con lámpara o sol",La luz no llega a la unión,establecido,
 cinta-de-una-cara,Cinta de una cara,B,material,dano,ninguno,madera|metal|plastico|papel|vidrio,si,corte,no,"Cerrar, proteger, enmascarar",Necesitas ocultar la unión,establecido,
 doble-faz-con-soporte,Doble faz con soporte,B,material,dano,ninguno,madera|metal|plastico|papel|vidrio,si,corte,no,"Unir planos, montaje rápido",La superficie es rugosa,establecido,
 transferencia,Transferencia (solo adhesivo),B,material,dano,ninguno,metal|plastico|papel|vidrio,si,corte,no,Laminar gráficas y láminas finas,Hay que rellenar holguras,establecido,

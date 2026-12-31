@@ -1,14 +1,16 @@
 # Guía de ensamblajes
 
-App web para comprender y elegir sistemas de ensamblaje: adhesivos, piezas, encajes, amarres y uniones por proceso.
+App web para comprender, elegir y combinar sistemas de ensamblaje: adhesivos, piezas, encajes, amarres y uniones por proceso.
 
 - Web: https://maximiliano-dsn.github.io/Fabs/ensamblajes/
 - Datos: [`datos/sistemas.csv`](datos/sistemas.csv), una fila por sistema
+- Combinaciones: [`datos/combinaciones.csv`](datos/combinaciones.csv), una fila por ensamble mixto
+- Productos: [`datos/productos.csv`](datos/productos.csv), una fila por producto a la venta en Chile
 - App: [`index.html`](index.html), lee los datos cada vez que se abre
 
 ## Actualizar los datos
 
-1. Abre `datos/sistemas.csv` en GitHub y presiona el lápiz.
+1. Abre el archivo de la carpeta `datos` que quieras cambiar en GitHub y presiona el lápiz.
 2. Edita, agrega o borra una fila. Si un texto lleva comas, enciérralo entre comillas.
 3. Guarda con *Commit changes*. La web se actualiza sola en unos minutos.
 
@@ -16,7 +18,7 @@ También puedes editarlo en Excel o Google Sheets y volver a subirlo como CSV UT
 
 Si una fila tiene un valor que no existe, la app no la muestra y avisa arriba cuál es y por qué.
 
-## Columnas
+## Columnas de sistemas
 
 Para poner varios valores en una celda, sepáralos con `|`, por ejemplo `metal|madera`.
 
@@ -35,6 +37,29 @@ Para poner varios valores en una celda, sepáralos con `|`, por ejemplo `metal|m
 | `elegir`, `evitar` | Texto libre |
 | `madurez` | `establecido`, `industrial`, `comercial`, `investigacion` |
 | `fuente` | Enlace que empiece con `https://`, o vacío |
+
+## Columnas de productos
+
+| Columna | Valores |
+| --- | --- |
+| `sistemas` (varios) | `id` de `sistemas.csv` |
+| `producto`, `marca`, `tipo`, `sirve`, `evitar`, `tienda`, `nota` | Texto libre |
+| `precio_clp` | Solo números, o vacío |
+| `precio_fecha` | `AAAA-MM-DD`, día en que viste el precio |
+| `enlace` | Debe empezar con `https://` |
+
+## Columnas de combinaciones
+
+| Columna | Valores |
+| --- | --- |
+| `nombre`, `por_que`, `cuidado` | Texto libre |
+| `contextos` (varios) | `muebles`, `impresion3d`, `corte`, `electronica`, `metal`, `vehiculos`, `maquinas`, `letreros`, `vidrio`, `textil` |
+| `piezas` (varios) | `id:roles:texto`, por ejemplo `iman:aprieta:Mantiene cerrado`. Roles: `ubica`, `carga`, `aprieta`, `sella`, `asegura`. Para dos roles usa `+` |
+| `fuente` | Enlace que empiece con `https://`, o vacío |
+
+## Marca
+
+Colores, tipografía (Open Sans) y logo siguen el manual de marca del FabLab de agosto de 2024. Los colores están juntos al inicio de `index.html`.
 
 ## Verla en tu computador
 

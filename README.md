@@ -13,7 +13,7 @@ Visor 3D del layout de FAB26 con zonas, células de fabricación y fichas de equ
 
 ## Guía de ensamblajes
 
-App para comprender y elegir sistemas de ensamblaje, con catálogo editable.
+App para comprender, elegir y combinar sistemas de ensamblaje, con catálogo y productos editables.
 
 - Carpeta: [`ensamblajes/`](ensamblajes/) (cómo actualizarla: [`LEEME.md`](ensamblajes/LEEME.md))
 - Web: https://maximiliano-dsn.github.io/Fabs/ensamblajes/
