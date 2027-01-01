@@ -30,7 +30,7 @@ Para poner varios valores en una celda, sepáralos con `|`, por ejemplo `metal|m
 | `principio` (varios) | `forma`, `fuerza`, `material`. El primero es el dominante |
 | `desarme` | `libre`, `pocas`, `dano`, `permanente` |
 | `equipo` | `ninguno`, `manual`, `maquina` |
-| `materiales` (varios) | `madera`, `metal`, `plastico`, `pepp` (PE o PP), `textil`, `papel`, `vidrio`, `espuma` |
+| `materiales` (varios) | `madera`, `metal`, `plastico`, `pepp` (PE o PP), `textil`, `papel`, `vidrio`, `espuma`, `bio` (biomaterial) |
 | `une_distintos` | `si`, `no`: si une materiales de distinta clase |
 | `cargas` (varios) | `corte`, `traccion`, `pelado`: las que resiste bien. Puede quedar vacío |
 | `sella` | `si`, `no` |
@@ -41,6 +41,11 @@ Para poner varios valores en una celda, sepáralos con `|`, por ejemplo `metal|m
 | `resistencia` | `1` baja, `2` media, `3` alta |
 | `rapidez` | `1` lenta, `2` media, `3` rápida |
 | `discreta` | `1` se nota, `2` se nota poco, `3` casi no se ve |
+| `separacion` | Materiales al final: `1` quedan mezclados, `2` se separan con trabajo, `3` se separan limpios o se reciclan juntos |
+| `origen` | Qué agrega la unión: `ninguno`, `renovable`, `metal`, `sintetico`, `mixto` |
+| `cuidado` | Al fabricar: `1` exige ventilación y guantes, `2` conviene ventilar, `3` precaución habitual |
+
+La prioridad *Que sea circular* promedia `desarme` y `separacion`. Si los materiales quedan mezclados, vale cero. Es una orientación, no un análisis de ciclo de vida.
 
 ## Columnas de productos
 
@@ -57,7 +62,7 @@ Para poner varios valores en una celda, sepáralos con `|`, por ejemplo `metal|m
 | Columna | Valores |
 | --- | --- |
 | `nombre`, `por_que`, `cuidado` | Texto libre |
-| `contextos` (varios) | `muebles`, `impresion3d`, `corte`, `electronica`, `metal`, `vehiculos`, `maquinas`, `letreros`, `vidrio`, `textil` |
+| `contextos` (varios) | `muebles`, `impresion3d`, `corte`, `electronica`, `metal`, `vehiculos`, `maquinas`, `letreros`, `vidrio`, `textil`, `bio` |
 | `piezas` (varios) | `id:roles:texto`, por ejemplo `iman:aprieta:Mantiene cerrado`. Roles: `ubica`, `carga`, `aprieta`, `sella`, `asegura`. Para dos roles usa `+` |
 | `fuente` | Enlace que empiece con `https://`, o vacío |
 
